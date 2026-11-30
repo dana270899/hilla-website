@@ -245,7 +245,7 @@ html.a11y-no-motion { scroll-behavior: auto; }
   margin: 0 0 -0.137em;
   font-weight: 400;
   /* rem floor so the name still grows with browser zoom / text size (WCAG 1.4.4) */
-  font-size: max(calc(0.913 * var(--tag-fs) * var(--a11y-scale)), 2rem);
+  font-size: max(calc(0.548 * var(--tag-fs) * var(--a11y-scale)), 1.2rem);
 }
 
 .hero__taglines {
@@ -1024,8 +1024,8 @@ html.a11y-no-motion .post-card__link .post-card__img { transform: none; }
   }
 
   .hero__name {
-    margin-bottom: calc(-4.5 * var(--u));
-    font-size: max(calc(27.259 * var(--u) * var(--a11y-scale)), 1.5rem);
+    margin-bottom: calc(-2.7 * var(--u));
+    font-size: max(calc(16.355 * var(--u) * var(--a11y-scale)), 0.9rem);
   }
 
   .hero__taglines { font-size: max(calc(34 * var(--u) * var(--a11y-scale)), 1.75rem); }
@@ -1042,8 +1042,8 @@ html.a11y-no-motion .post-card__link .post-card__img { transform: none; }
   .hero__tagline { text-wrap: balance; }
 
   .hero__name {
-    margin-bottom: calc(-4.5 * var(--u));
-    font-size: max(calc(32 * var(--u) * var(--a11y-scale)), 1.75rem);
+    margin-bottom: calc(-2.7 * var(--u));
+    font-size: max(calc(19.2 * var(--u) * var(--a11y-scale)), 1.05rem);
   }
 
   .hero__taglines { font-size: max(calc(38 * var(--u) * var(--a11y-scale)), 2rem); }

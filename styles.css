@@ -161,7 +161,7 @@ html.a11y-no-motion { scroll-behavior: auto; }
 /* The hero stays pinned for (height − 1 screen) of scrolling while the building is drawn */
 .hero {
   position: relative;
-  height: 300svh;
+  height: 250svh;
 }
 
 .hero__sticky {

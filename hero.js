@@ -9,15 +9,14 @@
   const motionOff = () => reduceMotionQuery.matches || root.classList.contains('a11y-no-motion');
 
   const DURATION = 3000; // ms for the whole drawing
-  const DELAY = 300; // ms after the page first shows, so the drawing starts on a settled page
   // How far (in path units, 1/20 of a building pixel) the rising front travels
   // while one horizontal line fills across
   const ACROSS = 1600;
 
   const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
   const clamp01 = (v) => clamp(v, 0, 1);
-  // Ease in and out: a soft start from the ground and a soft finish at the roof
-  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  // Ease out: drawing is visible from the first frame and slows to a soft finish at the roof
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const svg = hero.querySelector('svg.building');
@@ -109,7 +108,7 @@
   let start = 0;
 
   function tick(now) {
-    if (!start) start = now + DELAY;
+    if (!start) start = now;
     progress = motionOff() ? 1 : ease(clamp01((now - start) / DURATION));
     render(progress);
     if (progress < 1) requestAnimationFrame(tick);

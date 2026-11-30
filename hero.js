@@ -1,6 +1,5 @@
-// Scroll-scrubbed hero building. The drawing follows the scroll position while the
-// hero is pinned: scrolling down draws, scrolling back up erases. A darker copy of
-// the house is drawn from the ground up.
+// Hero building that draws itself once when the page opens: a darker copy of the
+// house is drawn from the ground up.
 // With reduced motion (OS setting or the accessibility toolbar) the house is shown
 // complete and does not move.
 (function () {
@@ -9,13 +8,16 @@
   const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const motionOff = () => reduceMotionQuery.matches || root.classList.contains('a11y-no-motion');
 
-  const LINES_END = 0.9; // lines are complete after 90%
+  const DURATION = 3000; // ms for the whole drawing
+  const DELAY = 300; // ms after the page first shows, so the drawing starts on a settled page
   // How far (in path units, 1/20 of a building pixel) the rising front travels
   // while one horizontal line fills across
   const ACROSS = 1600;
 
   const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
   const clamp01 = (v) => clamp(v, 0, 1);
+  // Ease in and out: a soft start from the ground and a soft finish at the roof
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const svg = hero.querySelector('svg.building');
@@ -96,37 +98,29 @@
   }
 
   function render(progress) {
-    const p = motionOff() ? 1 : clamp01(progress / LINES_END);
+    const p = motionOff() ? 1 : clamp01(progress);
     const front = bottom + (top + ACROSS - bottom) * p;
     lines.forEach((it) => paint(it, front));
   }
 
-  let target = 0;
-  let current = 0;
-  let rafId = 0;
+  // The clock starts on the first animation frame, so a page opened in a background
+  // tab begins drawing only once it is actually seen.
+  let progress = 0;
+  let start = 0;
 
-  function tick() {
-    current += (target - current) * (motionOff() ? 1 : 0.18);
-    if (Math.abs(target - current) < 0.0005) current = target;
-    render(current);
-    rafId = current === target ? 0 : requestAnimationFrame(tick);
+  function tick(now) {
+    if (!start) start = now + DELAY;
+    progress = motionOff() ? 1 : ease(clamp01((now - start) / DURATION));
+    render(progress);
+    if (progress < 1) requestAnimationFrame(tick);
   }
 
-  function onScroll() {
-    const rect = hero.getBoundingClientRect();
-    const scrollable = rect.height - window.innerHeight;
-    target = scrollable > 0 ? clamp01(-rect.top / scrollable) : 0;
-    if (!rafId) rafId = requestAnimationFrame(tick);
-  }
+  // Turning motion off finishes the drawing at once; turning it back on keeps it complete
+  document.addEventListener('a11y:change', () => render(progress));
+  reduceMotionQuery.addEventListener('change', () => render(progress));
 
-  // Re-render when the toolbar or the OS setting turns motion on/off
-  document.addEventListener('a11y:change', () => render(current));
-  reduceMotionQuery.addEventListener('change', () => render(current));
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
   render(0);
-  onScroll();
+  requestAnimationFrame(tick);
 })();
 
 // Header gets a solid backdrop only once the hero has scrolled out from under it.

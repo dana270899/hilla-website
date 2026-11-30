@@ -158,13 +158,12 @@ html.a11y-no-motion { scroll-behavior: auto; }
 
 /* ---------- Hero ---------- */
 
-/* The hero stays pinned for (height − 1 screen) of scrolling while the building is drawn */
+/* The hero is one screen tall; the building draws itself once when the page opens */
 .hero {
   position: relative;
-  height: 250svh;
 }
 
-.hero__sticky {
+.hero__frame {
   /* The Figma frame is 1440×1024; --u is one design pixel. It fills the viewport's
      height so squarer screens get no empty band above the stage; the stage may then be
      wider than the viewport and is cropped evenly on both sides, by at most
@@ -181,8 +180,7 @@ html.a11y-no-motion { scroll-behavior: auto; }
   --tag-design: calc(69 * var(--u));
   --tag-fs: min(var(--tag-design),
     (100vw - var(--hero-gutter) - 0.7 * var(--hero-person) - var(--hero-gap)) / 8.6);
-  position: sticky;
-  top: 0;
+  position: relative;
   height: 100svh;
   overflow: hidden;
   display: flex;
@@ -208,7 +206,7 @@ html.a11y-no-motion { scroll-behavior: auto; }
   color: var(--b-light);
   overflow: visible;
   /* Decorative: never picks up the browser's selection highlight, and sits on its own
-     layer so the scroll drawing doesn't repaint the rest of the hero */
+     layer so the drawing doesn't repaint the rest of the hero */
   -webkit-user-select: none;
   user-select: none;
   pointer-events: none;
@@ -283,7 +281,7 @@ html.a11y-no-motion { scroll-behavior: auto; }
 
 /* Large desktops (1920 and up): a size step up for the hero text */
 @media (min-width: 1680px) and (min-aspect-ratio: 4/3) {
-  .hero__sticky { --tag-design: calc(80 * var(--u)); }
+  .hero__frame { --tag-design: calc(80 * var(--u)); }
 }
 
 /* ---------- Building effects ---------- */
@@ -294,8 +292,8 @@ html.a11y-no-motion { scroll-behavior: auto; }
   opacity: 0.3;
 }
 
-/* The drawing follows the scroll position (hero.js sets each path's dash offset and
-   fill), so scrolling down draws and scrolling back up erases. */
+/* The drawing plays once on page load (hero.js grows each line's fill from the
+   ground up). */
 
 /* A darker copy of the house, cut into horizontal bands, drawn stroke by stroke
    from the ground up */
@@ -896,7 +894,7 @@ html.a11y-no-motion .post-card__link .post-card__img { transform: none; }
   .stat__value { height: 64px; font-size: 3rem; }
   .stat__icon { width: 64px; height: 64px; }
   .stat__label { font-size: 1.625rem; }
-  .hero__sticky { --hero-gutter: 40px; }
+  .hero__frame { --hero-gutter: 40px; }
   .services, .about { gap: 40px; }
   /* Services stacked as on phones: building above the list */
   .services { grid-template-columns: 1fr; }
@@ -912,7 +910,7 @@ html.a11y-no-motion .post-card__link .post-card__img { transform: none; }
 @media (max-width: 760px) {
   /* Logo + CTA only; the sections are a short scroll apart */
   .site-header { padding: 16px; }
-  .hero__sticky { --hero-gutter: 16px; }
+  .hero__frame { --hero-gutter: 16px; }
   .site-header__nav { display: none; }
   .site-header__logo-img { height: 36px; }
   /* S: header pill on phones */
@@ -998,7 +996,7 @@ html.a11y-no-motion .post-card__link .post-card__img { transform: none; }
    Text and building hang from the top, the photo sits on the bottom edge.
    Portrait tablets use it too: the landscape desktop frame would leave the top half empty. */
 @media (max-width: 600px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
-  .hero__sticky { --u: calc(min(100vw, 100svh * 0.46) / 402); }
+  .hero__frame { --u: calc(min(100vw, 100svh * 0.46) / 402); }
 
   .hero__stage {
     width: calc(402 * var(--u));

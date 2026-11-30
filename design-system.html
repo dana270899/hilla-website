@@ -9,8 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=postnav2">
-  <script>try{if(localStorage.getItem("theme")==="blue")document.documentElement.dataset.theme="blue"}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css?v=turqonly1">
   <!-- Layout for this page only. Every sample below uses the site's own classes
        from styles.css, so this page always shows the live components. -->
   <style>
@@ -56,7 +55,6 @@
     .ds-icon { display: grid; justify-items: center; gap: 8px; width: 120px; padding: 16px; border-radius: 8px; background: var(--surface); text-align: center; }
     .ds-icon img { max-width: 48px; max-height: 48px; }
     .ds-demo .stats { gap: 80px; justify-content: flex-start; }
-    .ds .theme-switch { position: sticky; }
 
     @media (max-width: 760px) {
       .ds { padding: 32px 16px 96px; }
@@ -67,14 +65,9 @@
   </style>
 </head>
 <body>
-  <div class="theme-switch" role="group" aria-label="ערכת צבעים">
-    <button type="button" data-theme-set="turquoise" aria-pressed="true"><span class="theme-switch__dot" style="background:#005d67" aria-hidden="true"></span>טורקיז</button>
-    <button type="button" data-theme-set="blue" aria-pressed="false"><span class="theme-switch__dot" style="background:#00489f" aria-hidden="true"></span>כחול</button>
-  </div>
-
   <main class="ds" id="main">
     <h1 class="ds__intro">מערכת עיצוב</h1>
-    <p class="ds__note">כל הרכיבים, הכותרות והצבעים של האתר במקום אחד. הדוגמאות משתמשות בקובץ העיצוב של האתר עצמו, כך שכל שינוי ב־styles.css מופיע כאן מיד. מתג הצבעים בתחתית המסך מחליף בין ערכת הטורקיז לכחול, והערכים מתעדכנים בהתאם.</p>
+    <p class="ds__note">כל הרכיבים, הכותרות והצבעים של האתר במקום אחד. הדוגמאות משתמשות בקובץ העיצוב של האתר עצמו, כך שכל שינוי ב־styles.css מופיע כאן מיד.</p>
 
     <nav aria-label="תוכן העמוד">
       <ul class="ds__toc">
@@ -343,11 +336,9 @@
     </section>
   </main>
 
-  <script src="theme-toggle.js?v=turq1"></script>
   <script src="faq.js?v=blog2"></script>
   <script>
-    // Fill the colour swatches and type specs from the live styles, and refresh
-    // them when the theme switch changes the colours.
+    // Fill the colour swatches and type specs from the live styles.
     (function () {
       var root = document.documentElement;
       function hex(c) {
@@ -381,7 +372,6 @@
       }
       swatches();
       document.fonts.ready.then(specs);
-      new MutationObserver(function () { swatches(); specs(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
       addEventListener("resize", specs);
     })();
   </script>

@@ -28,10 +28,14 @@
   // and a horizontal piece fills across (right to left, the page's reading
   // direction) once the front reaches it.
   const lines = [];
-  hero.querySelectorAll('.b-lines .band path').forEach((el) => {
+  // Measure every line first, then rebuild the DOM: measuring between DOM changes
+  // would make the browser redo the layout once per line.
+  const paths = [...hero.querySelectorAll('.b-lines .band path')];
+  const boxes = paths.map((el) => el.getBBox());
+  paths.forEach((el, i) => {
     // Each line is a thin filled shape. It becomes a clip, and a solid rectangle
     // grows inside it.
-    const box = el.getBBox();
+    const box = boxes[i];
     const id = 'line-clip-' + lines.length;
     const clip = document.createElementNS(SVG_NS, 'clipPath');
     clip.id = id;
